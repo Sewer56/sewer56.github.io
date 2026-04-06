@@ -258,6 +258,7 @@ Created by Sewer56, licensed under GNU LGPL V3
     - [rust-test-and-coverage]: Runs unit tests for Rust projects, including coverage, cross-compilation, custom toolchain, build result caching and more.  
     - [rust-lightweight-binary]: Builds and test Rust binaries; with advanced features like PGO, Cross Compilation, Self-Built `std` etc.
     - [rust-test-in-latest-wine]: Runs Rust unit tests inside latest Wine versions with MSVC target support via cargo-xwin.
+    - [cargo-semver-checks]: Cargo Semver Checks with built-in checkout, caching, and unpublished crate filtering.
     
 
 ### [Rust] Nanokit: Code Size / Perf Optimization
@@ -651,4 +652,5 @@ to a text editor. Combine with a video recorder like OBS and you can make tutori
 [rust-test-and-coverage]: https://github.com/Reloaded-Project/devops-rust-test-and-coverage
 [rust-lightweight-binary]: https://github.com/Reloaded-Project/devops-rust-lightweight-binary
 [rust-test-in-latest-wine]: https://github.com/Reloaded-Project/devops-rust-test-in-latest-wine
+[cargo-semver-checks]: https://github.com/Reloaded-Project/devops-cargo-semver-checks-action
 [dxt-lossless-transform]: https://github.com/Sewer56/dxt-lossless-transform
