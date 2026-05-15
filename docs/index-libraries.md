@@ -411,6 +411,14 @@ Includes styles for almost every control in WPF and fits in under 500kB, includi
 
     Tools and utilities for software development and automation.
 
+### [TypeScript] OpenCode Markdown Template Expander
+
+!!! about "About `opencode-plugin-md-expand`"
+
+    - Summary: OpenCode plugin expanding `{{...}}` templates in markdown prompts - file includes, env vars, arguments, conditionals.
+    - Release Date: 2026, [Source](https://github.com/Sewer56/opencode-plugin-md-expand)
+    - TypeScript/Bun with CLI for template validation and rendering.
+
 ### [Rust] Template Upgrade Notifier
 
 !!! about "template-upgrade-notifier"
