@@ -951,7 +951,7 @@ a CLI tool.
 
 [bc1-compression]: ./bc1-compression.md
 [bc1-anatomy]: ./bc1-compression.md#anatomy-of-the-bc1-dxt1-block
-[compression-nx20]: ../category/texture-compression-in-nx20.md
+[compression-nx20]: ../category/texture-compression-in-r3a.md
 [lossless-transform-utils]: ./lossless-transform-utils.md
 [lz-match-accuracy]: ./lossless-transform-utils.md#accuracy-of-lz-match-finder
 [size-predictor-function]: ./lossless-transform-utils.md#example-estimate-the-file-size

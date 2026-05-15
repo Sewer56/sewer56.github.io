@@ -704,7 +704,7 @@ Around same as zstd level 1, but at much higher accuracy.
 - [Documentation](https://docs.rs/lossless-transform-utils)
 
 [bc1-compression]: ./bc1-compression.md
-[compression-nx20]: ../category/texture-compression-in-nx20.md
+[compression-nx20]: ../category/texture-compression-in-r3a.md
 [previous post in the series]: ./bc1-compression.md
 [bc1-anatomy]: ./bc1-compression.md#anatomy-of-the-bc1-dxt1-block
 [YCrCb]: https://www.computerlanguage.com/results.php?definition=YCrCb

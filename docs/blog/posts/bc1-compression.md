@@ -522,4 +522,4 @@ It is a heavy work in progress currently, and is not finalized code.
 [Russian Journal]: https://sv-journal.org/2014-1/06/en/index.php?lang=en
 [dxt-lossless-transform]: https://github.com/Sewer56/dxt-lossless-transform
 [unroll the loop]: https://en.wikipedia.org/wiki/Loop_unrolling#Simple_manual_example_in_C
-[compression-nx20]: ../category/texture-compression-in-nx20.md
+[compression-nx20]: ../category/texture-compression-in-r3a.md

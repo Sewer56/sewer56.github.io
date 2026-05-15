@@ -55,7 +55,7 @@ You can think of `mode0` as a variant of BC1 where:
 
 
 [bc1-compression]: ./bc1-compression.md
-[compression-nx20]: ../category/texture-compression-in-nx20.md
+[compression-nx20]: ../category/texture-compression-in-r3a.md
 [previous post in the series]: ./bc1-compression.md
 [bc1-anatomy]: ./bc1-compression.md#anatomy-of-the-bc1-dxt1-block
 [YCrCb]: https://www.computerlanguage.com/results.php?definition=YCrCb
