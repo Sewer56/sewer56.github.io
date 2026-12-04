@@ -18,6 +18,21 @@
 
 Reading memory from an emulated GameCube game [that works with any emulator version] was an interesting challenge.  
 
+## Shadow Recompiled
+
+!!! about "Shadow Recompiled"
+
+    - Summary: PC port of the Xbox version, made through static recompilation.  
+    - Source: [ShadowRecomp](https://github.com/FoxWorkshop/ShadowRecomp).  
+    - Provided the base that widescreen support was built on.  
+    - Massively improved frame pacing.  
+    - Optimised performance: 120-550 FPS -> 1100-3800 FPS.  
+    - Rewrote the recompiler from scratch as [XboxRecomp2](../index-libraries.md#rust-xboxrecomp2).  
+    - Added Discord Rich Presence.  
+    - Added Nix support.  
+
+![](./../images/shadow-recompiled.webp)
+
 ## Archive Packer/Unpacker
 
 !!! about "HeroesONE Reloaded"

@@ -99,6 +99,7 @@ This page lists the various *original* game related libraries, modifications, re
 !!! about
 
     - GameCube Game, 2005.
+    - Optimising [Shadow Recompiled](https://github.com/FoxWorkshop/ShadowRecomp), a PC port of the Xbox version.  
     - Archive Packing Tools (General, Sound, Animation).  
     - Discord (Rich Presence) Support.  
     - Documenting Unused Assets.

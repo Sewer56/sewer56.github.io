@@ -487,6 +487,14 @@ Additional enhancements were available through extra downloadable zips for custo
 
     I'm an advocate of fair play.
 
+### [Rust] XboxRecomp2
+
+!!! about "XboxRecomp2"
+
+    - Summary: Fast static recompiler for original Xbox (x86) games.  
+    - Release Date: 2026, [Source](https://github.com/Sewer56/XboxRecomp2), [Documentation](https://sewer56.dev/XboxRecomp2).  
+    - Used by [Shadow Recompiled](./games/shadow-the-hedgehog.md#shadow-recompiled).  
+
 ### [C#] Dear ImGui .NET Bindings
 
 !!! about
