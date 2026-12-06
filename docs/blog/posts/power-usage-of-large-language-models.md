@@ -1,0 +1,557 @@
+---
+title: Power Usage of Large Language Models in LLM Assisted Coding
+# Started 2026-12-04
+date: 2026-12-06
+comments: true
+draft: true
+categories:
+  - AI
+  - LLM
+---
+
+!!! info "WIP, I'm travelling."
+
+    This is incomplete, if you're reading this from my little side branch, you're a sneaky cat~ 🐱
+
+Note that this blog post is mostly meant to be informative, rather than political.
+
+First, a little background is needed here.
+
+## Summary
+
+!!! info "This Blog Post is Kinda Interesting..."
+
+    But raw numbers and yapping can be a little overwhelming for many.
+
+    So if you want a bit of a 'shorter' version; here goes.
+
+Nyaa~!!
+
+## Prefill and Decode
+
+!!! tip "An LLM request runs in two phases."
+
+    - Prefill: Processing the incoming prompt.
+    - Decode: Generating the output token by token.
+
+<figure markdown="span">
+  ![LLM power usage claims](./assets/llm-power-usage-claims.avif)
+  <figcaption>Green 🟢 prefill.<br>Red 🔴 decode.</figcaption>
+</figure>
+
+
+They run at different speeds, putting different load on hardware, so we'll
+measure them separately.
+
+### Prefill
+
+!!! info "a.k.a. `Prompt Processing`"
+
+This is the model reading your whole prompt before answering.  
+Basically all the work before the first token is output.  
+
+- It builds the `KV cache`, basically your 'saved state' for the prompt.
+- Time grows with prompt length (naturally).
+
+### Decode
+
+The model writes the answer, one token at a time.
+
+- It reads the `KV cache`, long prompts make decode slower.
+- Time grows with answer length (naturally).
+
+### Cache Hits
+
+!!! note "When I use LLMs; I typically achieve a ~98% cache hit ratio."
+
+    What this means is that on average, ~98% of tokens have *already* been prefilled.
+
+<figure markdown="span">
+  ![Cache hit](./assets/cache-hit.avif)
+  <figcaption>Blue 🔵 (KV) cache hit.<br>When 🟢 is prefilled, 🔵 is reused from cache, basically for free.</figcaption>
+</figure>
+
+To illustrate in numbers:
+
+| 128K prompt | Time Taken | Relative Power Draw |
+| ----------- | ---------- | ------------------- |
+| Cold        | 26.7 s     | 100%                |
+| Warm        | ~0.6 s     | ~2%                 |
+
+Typical LLM request is the `warm` case.
+
+What this means in practice, is all the power usage (and time) tends to go
+on the `decode` 🟢 side when doing LLM assisted work.
+
+## Power Draw of Local Inference
+
+### Baseline Power Draw
+
+```
+          ▗▄▄▄       ▗▄▄▄▄    ▄▄▄▖             sewer@desktop
+          ▜███▙       ▜███▙  ▟███▛             -------------
+           ▜███▙       ▜███▙▟███▛              OS: NixOS 26.11 (Zokor) x86_64
+            ▜███▙       ▜██████▛               
+     ▟█████████████████▙ ▜████▛     ▟▙         Kernel: Linux 7.3.5
+    ▟███████████████████▙ ▜███▙    ▟██▙        Uptime: 5 mins
+           ▄▄▄▄▖           ▜███▙  ▟███▛        
+          ▟███▛             ▜██▛ ▟███▛         Shell: zsh 5.9.2
+         ▟███▛               ▜▛ ▟███▛          Display: 7680x2160 @ 1.5x in 57", 240 Hz [External]
+▟███████████▛                  ▟██████████▙    Window Manager: Hyprland 0.57.2 (Wayland)
+▜██████████▛                  ▟███████████▛    
+      ▟███▛ ▟▙               ▟███▛             CPU: AMD Ryzen 9 9950X3D (32) @ 5.76 GHz
+     ▟███▛ ▟██▙             ▟███▛              GPU: NVIDIA GeForce RTX 5080 [Discrete]
+    ▟███▛  ▜███▙           ▝▀▀▀▀               
+    ▜██▛    ▜███▙ ▜██████████████████▛         Memory: 12.91 GiB / 91.93 GiB (14%)
+     ▜▛     ▟████▙ ▜████████████████▛          Swap: 0 B / 112.00 GiB (0%)
+           ▟██████▙         ▜███▙              Disk (/): 2.28 TiB / 3.30 TiB (69%) - btrfs
+          ▟███▛▜███▙         ▜███▙             
+         ▟███▛  ▜███▙         ▜███▙            
+         ▝▀▀▀    ▀▀▀▀▘         ▀▀▀▘            
+```
+
+PS. If you're curious why I have so much RAM- it's for science ✨.  
+The other blog posts might give you an idea- (processing >1TB of textures).
+
+| PC              | Power Draw | Notes                                 |
+| --------------- | ---------- | ------------------------------------- |
+| NixOS Idle      | 120W       | RGB Off, how I run day-to-day         |
+| NixOS Idle      | 130W       | RGB On, for fair compare with Windows |
+| Windows 11 Idle | 148W       | RGB On, Win11 26H2                    |
+
+<figure markdown="span">
+  ![Power meter at the wall]{ width="400" }
+  <figcaption>Measured at the wall; of course.</figcaption>
+</figure>
+
+Wall power figures eyeballed due to fluctuation; I wish I had a way to log them.  
+(Probably could with a camera, and OCR, but I'll pass for now.)
+
+### Test Setup
+
+- llama.cpp
+    - Build `12994` (`1.1.1-dev`, commit `c3e91d61a`)
+    - CUDA 12.8 runtime
+- NVIDIA driver: `615.78.08`
+    - GPU Power obtained by probing `nvidia-smi` at high frequency.
+- Request
+    - One cold request
+    - Prompt below
+    - Max 1,500 generated output tokens
+- Command line (`llama-server`)
+    - Shared by all models, with `-c` (context) set to `16384` or `131072`:
+
+        ```
+        --host 127.0.0.1 --port 18990 -np 1 -c 16384 -t 16 -fa auto
+        -ctk q8_0 -ctv q8_0 -fit off --reasoning off --cache-ram 0
+        --no-context-shift
+        ```
+
+    - Ornith 1.5 9B adds:
+
+        ```
+        --gpu-layers all
+        ```
+
+    - Qwen4 adds:
+
+        ```
+        --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU
+        --gpu-layers all --cpu-moe --moe-cache-mib 6144
+        --spec-type draft-mtp --spec-draft-n-max 2 -ub 2048
+        ```
+
+        These were the optimal settings on my hardware after some tuning.
+
+!!! info "Test prompt: write a C# Snake game"
+
+    Need something simple all models can one-shot :P
+
+    ```text
+    Write a complete runnable C# Snake game as one Program.cs targeting .NET 8.
+    Use only the standard library. Make it a terminal game with arrow keys or WASD,
+    fixed ticks, score, food that never spawns on the snake, wall and self collision,
+    and clean quit on Escape or Q. Prevent direct reversal and allow moving into the
+    vacating tail cell on non-growth moves. Keep logic separate from rendering.
+    Support --self-test: verify movement, eating/growing, wall and self collisions,
+    and vacating-tail behavior without using the terminal UI. Return only code.
+
+    Synthetic build log follows. Ignore its contents; it is here for load testing.
+    {log}
+    End of log. Output the complete Program.cs now, within 220 lines.
+    ```
+
+### Qwen 4 35B-A3B
+
+!!! note "This model released today."
+
+    SOTA for local inference, so going with this.
+
+!!! info "Tested with Unsloth quants of [Qwen4-35B-A3B]"
+
+    - `UD-Q4_K_M`
+    - `UD-IQ2_XS`
+
+!!! note "These don't fit on my GPU!"
+
+    There's some swapping going on to/from system RAM with the 'experts'.
+
+#### UD-Q4_K_M
+
+| Context | Stage            | Wall Power | GPU Only | Time   | Energy   | Relative |
+| ------- | ---------------- | ---------- | -------- | ------ | -------- | -------- |
+| 16K     | Prefill (cold)   | 280 W      | 135 W    | 7.7 s  | 0.60 Wh  | -        |
+| 16K     | Prefill (cached) | -          | -        | 0.66 s | ~0.05 Wh | ~3.8%    |
+| 16K     | Decode           | 300 W      | 139 W    | 15.4 s | 1.28 Wh  | 96.2%    |
+| 128K    | Prefill (cold)   | 305 W      | 153 W    | 61.2 s | 5.18 Wh  | -        |
+| 128K    | Prefill (cached) | -          | -        | 1.87 s | ~0.16 Wh | ~7.8%    |
+| 128K    | Decode           | 290 W      | 137 W    | 23.2 s | 1.87 Wh  | 92.2%    |
+
+| Context | Stage   | Speed       | Energy per 1K tokens |
+| ------- | ------- | ----------- | -------------------- |
+| 16K     | Prefill | 1,923 tok/s | 0.040 Wh             |
+| 16K     | Decode  | 97.6 tok/s  | 0.85 Wh              |
+| 128K    | Prefill | 2,118 tok/s | 0.040 Wh             |
+| 128K    | Decode  | 64.5 tok/s  | 1.25 Wh              |
+
+#### UD-IQ2_XS
+
+| Context | Stage            | Wall Power | GPU Only | Time   | Energy   | Relative |
+| ------- | ---------------- | ---------- | -------- | ------ | -------- | -------- |
+| 16K     | Prefill (cold)   | 320 W      | 154 W    | 5.5 s  | 0.49 Wh  | -        |
+| 16K     | Prefill (cached) | -          | -        | 0.30 s | ~0.03 Wh | ~3.1%    |
+| 16K     | Decode           | 340 W      | 176 W    | 8.8 s  | 0.83 Wh  | 96.9%    |
+| 128K    | Prefill (cold)   | 330-340 W  | 186 W    | 44.9 s | 4.18 Wh  | -        |
+| 128K    | Prefill (cached) | -          | -        | 1.16 s | ~0.11 Wh | ~7.6%    |
+| 128K    | Decode           | 330 W      | 171 W    | 14.3 s | 1.31 Wh  | 92.4%    |
+
+| Context | Stage   | Speed       | Energy per 1K tokens |
+| ------- | ------- | ----------- | -------------------- |
+| 16K     | Prefill | 2,720 tok/s | 0.033 Wh             |
+| 16K     | Decode  | 170.0 tok/s | 0.55 Wh              |
+| 128K    | Prefill | 2,887 tok/s | 0.032 Wh             |
+| 128K    | Decode  | 104.6 tok/s | 0.88 Wh              |
+
+### Ornith 1.5 9B
+
+!!! note "Tested with [Ornith 1.5 9B] `Q4_K_M`"
+
+    This model fits fully on the GPU.
+
+| Context | Stage            | Wall Power | GPU Only | Time   | Energy   | Relative |
+| ------- | ---------------- | ---------- | -------- | ------ | -------- | -------- |
+| 16K     | Prefill (cold)   | 477 W      | 291 W    | 2.1 s  | 0.28 Wh  | -        |
+| 16K     | Prefill (cached) | -          | -        | 0.09 s | ~0.01 Wh | ~0.8%    |
+| 16K     | Decode           | 440 W      | 290 W    | 12.2 s | 1.49 Wh  | 99.2%    |
+| 128K    | Prefill (cold)   | 507 W      | 345 W    | 26.7 s | 3.76 Wh  | -        |
+| 128K    | Prefill (cached) | -          | -        | ~0.6 s | ~0.08 Wh | ~3.2%    |
+| 128K    | Decode           | 482 W      | 331 W    | 18.1 s | 2.43 Wh  | 96.8%    |
+
+| Context | Stage   | Speed       | Energy per 1K tokens |
+| ------- | ------- | ----------- | -------------------- |
+| 16K     | Prefill | 6,921 tok/s | 0.019 Wh             |
+| 16K     | Decode  | 121.8 tok/s | 0.99 Wh              |
+| 128K    | Prefill | 4,851 tok/s | 0.029 Wh             |
+| 128K    | Decode  | 79.9 tok/s  | 1.62 Wh              |
+
+## Power Draw of Cloud Inference
+
+!!! note "Not too many inference providers provide energy usage information"
+
+    [NeuralWatt] *is one of the very few providers that does*.  
+    So we'll be using them as a reference.
+
+NeuralWatt serves models on a mix of SGLang, vLLM and Dynamo; whichever
+serves a model most efficiently.  
+Very much public off the shelf stuff.
+
+They measure energy usage by probing the GPUs in the same way I did;
+see their [Energy Methodology].
+
+### How NeuralWatt Reports Energy
+
+Energy use is reported as part of API response:
+
+```json
+{
+  // "id", "object", "created", "model" ...
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "```csharp\nusing System;\n..." // 6,424 chars of C#
+      },
+      "finish_reason": "length" // hit max_tokens
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 13238,
+    "completion_tokens": 1482,
+    "prompt_tokens_details": {
+      "cached_tokens": 12800 // 97% cache hit
+    }
+  },
+  "energy": {
+    "energy_joules": 309.43,
+    "energy_kwh": 8.5953e-05,
+    "avg_power_watts": 1393.2,
+    "duration_seconds": 3.343,
+    "attribution_method": "counter_exact_token_pool_weighted_multi_gpu_4",
+    "attribution_ratio": 0.0664,
+    "carbon_g_co2eq": 0.0259579,
+    "grid_carbon_intensity_gco2perkwhr": 302.0,
+    "grid_id": "US-NW-PSCO",
+    "carbon_source": "agent_cache"
+  },
+  "cost": {
+    "request_cost_usd": 0.00043,
+    "cache_savings_usd": 0.0,
+    "allowance_remaining_usd": 0.329591
+  }
+}
+```
+
+### Quick Notes on NeuralWatt's Energy Measurement
+
+!!! info "Summary of their [docs]; and our own notes."
+
+- We only have GPU numbers.
+    - CPU, RAM, and other components are not included.
+    - But we'll include some numbers based on publicly available data in future section.
+
+- Shared server: NW measures whole server power use over the request's time.
+    - Our energy 'share' is `our tokens / total tokens` during that time.
+
+- Multi-GPU: All GPUs are accounted for.
+
+- There is some variation between results.
+    - The more idle the server, the more 'share' your request has.
+
+### Cloud Results
+
+!!! info "GPU energy as reported by NeuralWatt"
+
+    Average of 5 runs; full range provided.
+
+    Servers are shared, so the exact numbers depend on who else is running.
+    So I provide an average.
+
+| Model                 | Context | Prefill (cold) | Warm Request | Range        | Cache Hit |
+| --------------------- | ------- | -------------- | ------------ | ------------ | --------- |
+| [DeepSeek V4.1 Flash] | 16K     | 0.008 Wh       | 0.039 Wh     | 0.03-0.27 Wh | 97%       |
+| [DeepSeek V4.1 Flash] | 128K    | 0.25 Wh        | 0.30 Wh      | 0.16-0.83 Wh | 98%       |
+| [GLM-5.3 Flash]       | 16K     | 0.036 Wh       | 0.34 Wh      | 0.14-0.55 Wh | 71%       |
+| [GLM-5.3 Flash]       | 128K    | 0.33 Wh        | 2.46 Wh      | 1.49-3.51 Wh | 96%       |
+| [Kimi K3.1 Pro]       | 16K     | 0.052 Wh       | 0.14 Wh      | 0.10-0.46 Wh | 0%        |
+| [Kimi K3.1 Pro]       | 128K    | 1.63 Wh        | 1.53 Wh      | 1.23-4.43 Wh | 91%       |
+| [Qwen4 35B]           | 16K     | 0.047 Wh       | 0.26 Wh      | 0.25-0.27 Wh | 93%       |
+| [Qwen4 35B]           | 128K    | 0.40 Wh        | 0.43 Wh      | 0.37-0.46 Wh | 97%       |
+
+That Qwen4 is the very same one we tested! But, full sized, no quants!
+
+## Cloud vs Local
+
+For inference only.
+
+See [Local vs Cloud Inference](#local-vs-cloud-inference) below for the impact on
+the global power grid.
+
+### GPU Only
+
+!!! info "Direct comparison with local inference. Since we got GPU figures for both."
+
+#### Same Model
+
+| Setup | Model           | 16K     | 128K    |
+| ----- | --------------- | ------- | ------- |
+| Local | Qwen4 UD-Q4_K_M | 0.62 Wh | 0.96 Wh |
+| Local | Qwen4 UD-IQ2_XS | 0.44 Wh | 0.74 Wh |
+| Cloud | [Qwen4 35B]     | 0.26 Wh | 0.43 Wh |
+
+Less power used on Cloud...
+
+!!! warning "Qwen4 35B is in `beta` on NeuralWatt"
+
+    We kinda had the GPU to ourselves during the test, so it's not fully
+    representative of typical usage with multiple users at once.
+
+#### Other Models
+
+| Setup | Model                 | 16K        | 128K      |
+| ----- | --------------------- | ---------- | --------- |
+| Local | Ornith 1.5 9B         | 0.99 Wh    | 1.72 Wh   |
+| Cloud | [DeepSeek V4.1 Flash] | 0.039 Wh ❗ | 0.30 Wh ❗ |
+| Cloud | [GLM-5.3 Flash]       | 0.34 Wh    | 2.46 Wh ⚠️ |
+| Cloud | [Kimi K3.1 Pro]       | 0.14 Wh    | 1.53 Wh   |
+
+⚠️ Unexpected. Way larger than expected. Anomaly. Doesn't match provider set expectation.  
+❗ I swear to god, DeepSeek is fucking special. Their models are always optimised to hell.  
+
+### Why Is Cloud Cheaper?
+
+!!! tip "Energy is `Power * Time`"
+
+    Cloud is just wayyyyy faster at coming at the answer.
+
+- Qwen4 decode, local Q4 / local IQ2 / cloud:
+    - 16K: 98 / 170 / 269 tok/s.
+    - 128K: 65 / 105 / 279 tok/s.
+- Faster hardware: NeuralWatt runs a mixture of Blackwell `B200` and `B300` GPUs.
+    - ***Decode is limited by memory***, not (more power hungry) compute, theirs is much faster.
+    - At 128K the cloud draws more (256 W vs 137 to 171 W), but is 2.7x to 4.3x faster.
+- My 16 GB GPU also swaps experts with system RAM.
+    - Probably is contributing a fair bit of overhead.
+
+The results for local are probably a bit better on a 5090; but I don't have access to one.
+
+### How 'Shared' are the Cloud GPUs?
+
+!!! note "The `attribution_ratio` tells us our share of the server's input and output tokens"
+
+    So, `1 / share` is (very) *roughly* how many requests like ours ran at once.
+
+    - But is not accurate, because prefill and decode are massively different in speed.
+    - So this is more-so for curiosity; nothing else.
+
+| Model                 | Context | Our share | Range of 5 runs | Requests like ours |
+| --------------------- | ------- | --------- | --------------- | ------------------ |
+| [Qwen4 35B]           | 16K     | 100%      | 100%            | 1                  |
+| [Qwen4 35B]           | 128K    | 100%      | 100%            | 1                  |
+| [DeepSeek V4.1 Flash] | 16K     | 3.0%      | 2.0%-7.6%       | 13-50              |
+| [DeepSeek V4.1 Flash] | 128K    | 21%       | 12%-24%         | 4-8                |
+| [Kimi K3.1 Pro]       | 16K     | 5.5%      | 2.8%-16%        | 6-36               |
+| [Kimi K3.1 Pro]       | 128K    | 27%       | 18%-64%         | 2-5                |
+
+Honestly, we need some more data here, more requests...
+
+## The Impact on Global Power Grid
+
+!!! info "But this isn't the full picture"
+
+    NeuralWatt only gives us GPU numbers.  
+    The rest of the server (CPU, RAM, fans, PSU losses) and cooling aren't included.
+
+    ***And we still have to account for my mostly idle PC at home!***
+
+### What's Missing in GPU Comparison Above?
+
+- Rest of the server: 30%-50% of total wall power. ([HGX B300])
+- Cooling, power delivery efficiency etc. (PUE)
+    - 1.09 at [Google].
+    - 1.54 [industry average].
+    - 1.0 at home in *ideal* conditions
+    - ~1.3 at home during summer with AC/cooling
+
+!!! info "Full = (GPU + rest of server) * PUE + my idle PC"
+
+### Local vs Cloud Inference
+
+| Setup                  | Model                 | 16K          | 128K         |
+| ---------------------- | --------------------- | ------------ | ------------ |
+| Local, wall            | Qwen4 UD-Q4_K_M       | 1.33 Wh      | 2.03 Wh      |
+| Local, wall            | Qwen4 UD-IQ2_XS       | 0.86 Wh      | 1.42 Wh      |
+| Local, wall            | Ornith 1.5 9B         | 1.50 Wh      | 2.51 Wh      |
+| Idle PC + cloud (full) | [Qwen4 35B]           | 0.98-1.74 Wh | 1.20-2.06 Wh |
+| Idle PC + cloud (full) | [DeepSeek V4.1 Flash] | 0.20-0.24 Wh | 0.56-0.84 Wh |
+| Idle PC + cloud (full) | [Kimi K3.1 Pro]       | 0.40-0.53 Wh | 2.31-3.76 Wh |
+
+A lot of people believe that local inference is the solution.
+
+#### The Math
+
+`Full == cloud + local`  
+`cloud == GPU * server overhead * PUE` (`GPU` == GPU energy per request)  
+`local == 120W * t` (120W == my idle PC, `t` == request time)
+
+| Cloud       | Low                 | High               |
+| ----------- | ------------------- | ------------------ |
+| Busy models | `GPU * 1.25 * 1.09` | `GPU * 1.5 * 1.54` |
+
+- 1.25-1.5: guess for rest of server on a busy box.  
+- 1.09-1.54: PUE. ([Google], [industry average])
+
+Kimi 128K, low:  
+Idle PC: `120 * 6.9 / 3600`  
+  = 0.23 Wh.  
+
+Total: `(1.53 * (1.25 * 1.09)) + 0.23`  
+  = 2.08 + 0.23  
+  = 2.31 Wh.  
+
+(As shown in table above)
+
+### LLM Assisted Coding (Cloud) vs Gaming
+
+!!! question "How much power is used when doing LLM-assisted programming?"
+
+During LLM assisted programming, the majority of the time is spent by the person,
+reviewing, planning, making decisions. That is to say, ***most of the time, large
+language models are not running***.
+
+So we can calculate a rough estimate of 'real' power draw as  
+`Avg wall power = Idle + (active% * (power above idle during generation))`
+
+!!! note "During coding, we assume PC is mostly idle, user is in code editor."
+
+| Activity              | 10% active | 25% active | 100% active |
+| --------------------- | ---------- | ---------- | ----------- |
+| [DeepSeek V4.1 Flash] | 152-175 W  | 201-257 W  | 443-668 W   |
+| [Kimi K3.1 Pro]       | 229-304 W  | 392-581 W  | 1207-1962 W |
+
+For reference, here is wall power draw for various games on my PC.
+
+| Activity                    | 100% active | Relative to Max |
+| --------------------------- | ----------- | --------------- |
+| PC Idle                     | 120 W       | 22.2%           |
+| Trails 3rd                  | 189 W       | 35.0%           |
+| [BTD6 (Idle)]               | 205 W       | 38.0%           |
+| BTD6                        | 265 W       | 49.1%           |
+| Trails 2nd Chapter (Remake) | 456 W       | 84.4%           |
+| Orcs Must Die 3             | 480 W       | 88.9%           |
+| PEAK                        | 520 W       | 96.3%           |
+| Cyberpunk 2077              | 540 W       | 100.0%          |
+| Xbox Series X (Typical)     | 154 W       | 28.5%           |
+| Xbox Series X (High Load)   | 220 W       | 40.7%           |
+
+When I do LLM assisted, my % time active is 8-25% typically; depending on project.  
+(Unless project has NoAI clause- then it's 0%)
+
+!!! tip "For this blog post, it's ~7% active."
+
+    Equalling a rough average power usage of 143-158 W (V4.1 Flash).  
+    Less than idling in simple 2D game.  
+
+    Used only for research (e.g. server overhead), quick helper script and optimising llama.cpp (boring).  
+    (All words here are mine... duh-)
+
+#### Vibecoding is Harmful
+
+!!! info "I hope above illustrates why 'vibecoding' (100% LLM) is harmful."
+
+A typical person would buy a Claude subscription; and use the default of `Opus 5.5`;
+which is likely in the 1-2T parameter range range. (800-1300W estimate)
+
+When the average vibecoder fires off an Opus instance; they're basically running
+2x RTX 5090 at max load.
+
+## Bad Actors
+
+o nyo- how could you do dis >:3
+baka
+
+[Power meter at the wall]: ../../images/power-meter-at-wall.avif
+[BTD6 (Idle)]: ../../images/btd6-idle.webp
+[Qwen4-35B-A3B]: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+[Ornith 1.5 9B]: https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF
+[NeuralWatt]: https://neuralwatt.com/
+[Energy Methodology]: https://docs.neuralwatt.com/energy-methodology
+[docs]: https://docs.neuralwatt.com/energy-methodology
+[DeepSeek V4.1 Flash]: https://portal.neuralwatt.com/models/deepseek-v4.1-flash
+[GLM-5.3 Flash]: https://portal.neuralwatt.com/models/glm-5.3-flash
+[Kimi K3.1 Pro]: https://portal.neuralwatt.com/models/kimi-k3.1-pro
+[Qwen4 35B]: https://portal.neuralwatt.com/models/qwen4-35b
+[HGX B300]: https://www.techinsights.com/ja/node/61964
+[HGX B200 server]: https://www.servethehome.com/asrock-rack-8u8x-gnr2-syn-b200-review-nvidia-hgx-b200-8-gpu-server-intel-xeon/5/
+[Vultr]: https://docs.vultr.com/inference-cookbook/cuda/getting-started/hardware-overview
+[Google]: https://arxiv.org/abs/2508.15734
+[industry average]: https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025
