@@ -129,15 +129,19 @@ Wall power figures eyeballed due to fluctuation; I wish I had a way to log them.
 
 ### Test Setup
 
-- llama.cpp
-    - Build `12994` (`1.1.1-dev`, commit `c3e91d61a`)
-    - CUDA 12.8 runtime
+Shared by both runtimes:
+
 - NVIDIA driver: `615.78.08`
     - GPU Power obtained by probing `nvidia-smi` at high frequency.
 - Request
     - One cold request
     - Prompt below
-    - Max 1,500 generated output tokens
+
+#### llama.cpp
+
+- Build `12994` (`1.1.1-dev`, commit `c3e91d61a`)
+    - CUDA 12.8 runtime
+- Max 1,500 generated output tokens
 - Command line (`llama-server`)
     - Shared by all models, with `-c` (context) set to `16384` or `131072`:
 
@@ -162,6 +166,17 @@ Wall power figures eyeballed due to fluctuation; I wish I had a way to log them.
         ```
 
         These were the optimal settings on my hardware after some tuning.
+
+#### Basalt
+
+- [Basalt] `0.7.3`, prebuilt Linux x64 release
+- `Qwen4-35B-A3B-NVFP4.basalt` (32 GiB), from [jesdga/Qwen4-35B-A3B-Basalt]
+- Max 1,500 generated output tokens.
+- Command line (`basalt serve`), with `--max-context` set to `16384` or `131072`:
+
+    ```
+    --kv int8 --max-context 16384 --ple-io direct
+    ```
 
 !!! info "Test prompt: write a C# Snake game"
 
@@ -231,6 +246,22 @@ Wall power figures eyeballed due to fluctuation; I wish I had a way to log them.
 | 16K     | Decode  | 170.0 tok/s | 0.55 Wh              |
 | 128K    | Prefill | 2,887 tok/s | 0.032 Wh             |
 | 128K    | Decode  | 104.6 tok/s | 0.88 Wh              |
+
+#### NVFP4 on Basalt
+
+| Context | Stage          | GPU Only | Time   | GPU Energy |
+| ------- | -------------- | -------- | ------ | ---------- |
+| 16K     | Prefill (cold) | -        | 0.77 s | -          |
+| 16K     | Decode         | 191 W    | 3.51 s | 0.187 Wh   |
+| 128K    | Prefill (cold) | 317 W    | 6.64 s | 0.585 Wh   |
+| 128K    | Decode         | 196 W    | 3.90 s | 0.213 Wh   |
+
+| Context | Stage   | Speed        | GPU Energy per 1K tokens |
+| ------- | ------- | ------------ | ------------------------ |
+| 16K     | Prefill | 19,388 tok/s | -                        |
+| 16K     | Decode  | 426.9 tok/s  | 0.124 Wh                 |
+| 128K    | Prefill | 19,502 tok/s | 0.0045 Wh                |
+| 128K    | Decode  | 384.8 tok/s  | 0.142 Wh                 |
 
 ### Ornith 1.5 9B
 
@@ -543,6 +574,8 @@ baka
 [BTD6 (Idle)]: ../../images/btd6-idle.webp
 [Qwen4-35B-A3B]: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
 [Ornith 1.5 9B]: https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF
+[Basalt]: https://github.com/jesdga95/basalt
+[jesdga/Qwen4-35B-A3B-Basalt]: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt
 [NeuralWatt]: https://neuralwatt.com/
 [Energy Methodology]: https://docs.neuralwatt.com/energy-methodology
 [docs]: https://docs.neuralwatt.com/energy-methodology
