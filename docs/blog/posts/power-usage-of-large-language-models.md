@@ -169,6 +169,11 @@ Shared by both runtimes:
 
 #### Basalt
 
+!!! info "Basalt is an inference engine specifically tuned for RTX5000 (Blackwell) cards."
+
+    Basalt is included to illustrate the importance of hardware-specific
+    kernel optimisation when running inference.
+
 - [Basalt] `0.7.3`, prebuilt Linux x64 release
 - `Qwen4-35B-A3B-NVFP4.basalt` (32 GiB), from [jesdga/Qwen4-35B-A3B-Basalt]
 - Max 1,500 generated output tokens.
@@ -249,19 +254,21 @@ Shared by both runtimes:
 
 #### NVFP4 on Basalt
 
-| Context | Stage          | GPU Only | Time   | GPU Energy |
-| ------- | -------------- | -------- | ------ | ---------- |
-| 16K     | Prefill (cold) | -        | 0.77 s | -          |
-| 16K     | Decode         | 191 W    | 3.51 s | 0.187 Wh   |
-| 128K    | Prefill (cold) | 317 W    | 6.64 s | 0.585 Wh   |
-| 128K    | Decode         | 196 W    | 3.90 s | 0.213 Wh   |
+| Context | Stage            | Wall Power | GPU Only | Time   | Energy   | Relative |
+| ------- | ---------------- | ---------- | -------- | ------ | -------- | -------- |
+| 16K     | Prefill (cold)   | 450-490 W  | -        | 0.77 s | ~0.10 Wh | -        |
+| 16K     | Prefill (cached) | -          | -        | 0.09 s | ~0.01 Wh | ~2.4%    |
+| 16K     | Decode           | 420 W      | 191 W    | 3.51 s | 0.41 Wh  | 97.6%    |
+| 128K    | Prefill (cold)   | 490 W      | 317 W    | 6.64 s | 0.90 Wh  | -        |
+| 128K    | Prefill (cached) | -          | -        | 0.11 s | ~0.01 Wh | ~2.2%    |
+| 128K    | Decode           | 410 W      | 196 W    | 3.90 s | 0.44 Wh  | 97.8%    |
 
-| Context | Stage   | Speed        | GPU Energy per 1K tokens |
-| ------- | ------- | ------------ | ------------------------ |
-| 16K     | Prefill | 19,388 tok/s | -                        |
-| 16K     | Decode  | 426.9 tok/s  | 0.124 Wh                 |
-| 128K    | Prefill | 19,502 tok/s | 0.0045 Wh                |
-| 128K    | Decode  | 384.8 tok/s  | 0.142 Wh                 |
+| Context | Stage   | Speed        | Energy per 1K tokens |
+| ------- | ------- | ------------ | -------------------- |
+| 16K     | Prefill | 19,388 tok/s | 0.007 Wh             |
+| 16K     | Decode  | 426.9 tok/s  | 0.27 Wh              |
+| 128K    | Prefill | 19,502 tok/s | 0.007 Wh             |
+| 128K    | Decode  | 384.8 tok/s  | 0.30 Wh              |
 
 ### Ornith 1.5 9B
 
@@ -380,6 +387,11 @@ Energy use is reported as part of API response:
 
 That Qwen4 is the very same one we tested! But, full sized, no quants!
 
+!!! warning "Qwen4 35B is in opt-in `beta` on NeuralWatt"
+
+    I have a *reeeeeal* hunch it's not running optimised yet.<br/>  
+    Local shouldn't be faster on weaker hardware; *especially when cloud GPU is not shared*.
+
 ## Cloud vs Local
 
 For inference only.
@@ -397,14 +409,8 @@ the global power grid.
 | ----- | --------------- | ------- | ------- |
 | Local | Qwen4 UD-Q4_K_M | 0.62 Wh | 0.96 Wh |
 | Local | Qwen4 UD-IQ2_XS | 0.44 Wh | 0.74 Wh |
+| Local | Qwen4 NVFP4     | 0.19 Wh | 0.21 Wh |
 | Cloud | [Qwen4 35B]     | 0.26 Wh | 0.43 Wh |
-
-Less power used on Cloud...
-
-!!! warning "Qwen4 35B is in `beta` on NeuralWatt"
-
-    We kinda had the GPU to ourselves during the test, so it's not fully
-    representative of typical usage with multiple users at once.
 
 #### Other Models
 
@@ -415,25 +421,34 @@ Less power used on Cloud...
 | Cloud | [GLM-5.3 Flash]       | 0.34 Wh    | 2.46 Wh ⚠️ |
 | Cloud | [Kimi K3.1 Pro]       | 0.14 Wh    | 1.53 Wh   |
 
-⚠️ Unexpected. Way larger than expected. Anomaly. Doesn't match provider set expectation.  
-❗ I swear to god, DeepSeek is fucking special. Their models are always optimised to hell.  
+⚠️ Unexpectedly large. Anomaly? Happened over several days.  
+❗ Very impressive.
 
-### Why Is Cloud Cheaper?
+### How Much Does Optimisation Matter?
 
-!!! tip "Energy is `Power * Time`"
+!!! note "A lot more than you think."
 
-    Cloud is just wayyyyy faster at coming at the answer.
+    - This is why simply saying '*use local inference*' is not the full answer.
+    - And why a model as small as `GLM-5.3 Flash` is using so much energy.
 
-- Qwen4 decode, local Q4 / local IQ2 / cloud:
-    - 16K: 98 / 170 / 269 tok/s.
-    - 128K: 65 / 105 / 279 tok/s.
-- Faster hardware: NeuralWatt runs a mixture of Blackwell `B200` and `B300` GPUs.
-    - ***Decode is limited by memory***, not (more power hungry) compute, theirs is much faster.
-    - At 128K the cloud draws more (256 W vs 137 to 171 W), but is 2.7x to 4.3x faster.
-- My 16 GB GPU also swaps experts with system RAM.
-    - Probably is contributing a fair bit of overhead.
+When I used `Qwen4 UD-*`, I followed the most popular setup guide ([Unsloth - Qwen4]);
+which ran the most famous LLM inference engine (llama.cpp). The default that a 
+new user would start with.
 
-The results for local are probably a bit better on a 5090; but I don't have access to one.
+And even did a little bit of extra tuning ontop of that.
+
+The result however, was worse than cloud inference; in terms of 
+[impact on global power grid](#the-impact-on-global-power-grid).
+
+On the other hand, using Basalt; which was specifically optimised for the same
+GPU generation I have (Blackwell) ended up with a better result.
+
+Misc notes:
+
+- Decode is typically limited by ***memory bandwidth***, not compute.
+- Qwen4 doesn't fit in my 16 GB of VRAM.
+    - Meaning that we're swapping experts in and out of VRAM.
+    - Some may be ran on CPU (in Basalt)
 
 ### How 'Shared' are the Cloud GPUs?
 
@@ -481,12 +496,11 @@ Honestly, we need some more data here, more requests...
 | ---------------------- | --------------------- | ------------ | ------------ |
 | Local, wall            | Qwen4 UD-Q4_K_M       | 1.33 Wh      | 2.03 Wh      |
 | Local, wall            | Qwen4 UD-IQ2_XS       | 0.86 Wh      | 1.42 Wh      |
+| Local, wall            | Qwen4 NVFP4           | 0.42 Wh      | 0.45 Wh      |
 | Local, wall            | Ornith 1.5 9B         | 1.50 Wh      | 2.51 Wh      |
 | Idle PC + cloud (full) | [Qwen4 35B]           | 0.98-1.74 Wh | 1.20-2.06 Wh |
 | Idle PC + cloud (full) | [DeepSeek V4.1 Flash] | 0.20-0.24 Wh | 0.56-0.84 Wh |
 | Idle PC + cloud (full) | [Kimi K3.1 Pro]       | 0.40-0.53 Wh | 2.31-3.76 Wh |
-
-A lot of people believe that local inference is the solution.
 
 #### The Math
 
@@ -515,9 +529,9 @@ Total: `(1.53 * (1.25 * 1.09)) + 0.23`
 
 !!! question "How much power is used when doing LLM-assisted programming?"
 
-During LLM assisted programming, the majority of the time is spent by the person,
-reviewing, planning, making decisions. That is to say, ***most of the time, large
-language models are not running***.
+During *responsible* LLM assisted programming, the majority of the time is spent
+by the person, reviewing, planning, making decisions. That is to say, ***most of
+the time, large language models are not running***.
 
 So we can calculate a rough estimate of 'real' power draw as  
 `Avg wall power = Idle + (active% * (power above idle during generation))`
@@ -545,25 +559,41 @@ For reference, here is wall power draw for various games on my PC.
 | Xbox Series X (High Load)   | 220 W       | 40.7%           |
 
 When I do LLM assisted, my % time active is 8-25% typically; depending on project.  
-(Unless project has NoAI clause- then it's 0%)
+(Unless project has NoAI clause- then it's 0%).
 
-!!! tip "For this blog post, it's ~7% active."
+#### Power Draw of 'Vibecoding'
 
-    Equalling a rough average power usage of 143-158 W (V4.1 Flash).  
-    Less than idling in simple 2D game.  
+!!! info "'Vibecoding' is the activity of 100% relying on Large Language Models for everything."
 
-    Used only for research (e.g. server overhead), quick helper script and optimising llama.cpp (boring).  
-    (All words here are mine... duh-)
+    While you sit back, and direct everything.
 
-#### Vibecoding is Harmful
+This unfortunately is harmful.
 
-!!! info "I hope above illustrates why 'vibecoding' (100% LLM) is harmful."
+When a typical person buys a Claude subscription; and uses the default of
+`Opus 5.5`; they're effectively using ~800-1300W of power on average*.<br/>
 
-A typical person would buy a Claude subscription; and use the default of `Opus 5.5`;
-which is likely in the 1-2T parameter range range. (800-1300W estimate)
+!!! note "* Assuming model is in 1-2T parameter range; which is the common estimate."
 
-When the average vibecoder fires off an Opus instance; they're basically running
-2x RTX 5090 at max load.
+Or, in simpler terms, 1.4-2.2x RTX 5090s at full power.
+
+[Take this famous streamer](https://www.youtube.com/watch?v=sfAN5zGrC2w); for example;
+whom launched 20+ subagents on several occasions.
+
+<figure markdown="span">
+  ![Swarm of subagents](./assets/xqc-agent-swarm.avif)
+  <figcaption>xQc launches a swarm of 50 mixed Opus + Fable agents.</figcaption>
+</figure>
+
+I estimate that at ~65 kW of power, equal to any one of:
+
+- 120 copies of my PC running Cyberpunk 2077.
+- 113 maxed-out RTX 5090s.
+- 53 [average US homes](https://www.eia.gov/tools/faqs/faq.php?id=97&t=3).
+- 295 Xbox Series X consoles under high load.
+- 43 space heaters running at 1,500 W each.
+- 10 electric cars driving around town.
+
+At that exact same moment.
 
 ## Bad Actors
 
@@ -588,3 +618,4 @@ baka
 [Vultr]: https://docs.vultr.com/inference-cookbook/cuda/getting-started/hardware-overview
 [Google]: https://arxiv.org/abs/2508.15734
 [industry average]: https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025
+[Unsloth - Qwen4]: https://unsloth.ai/docs/models/qwen4
