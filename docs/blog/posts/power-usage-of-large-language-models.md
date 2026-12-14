@@ -574,7 +574,7 @@ When a typical person buys a Claude subscription; and uses the default of
 
 !!! note "* Assuming model is in 1-2T parameter range; which is the common estimate."
 
-Or, in simpler terms, 1.4-2.2x RTX 5090s at full power.
+Or, in simpler terms, 1.4-2.3x [RTX 5090s] at full power.
 
 [Take this famous streamer](https://www.youtube.com/watch?v=sfAN5zGrC2w); for example;
 whom launched 20+ subagents on several occasions.
@@ -587,18 +587,60 @@ whom launched 20+ subagents on several occasions.
 I estimate that at ~65 kW of power, equal to any one of:
 
 - 120 copies of my PC running Cyberpunk 2077.
-- 113 maxed-out RTX 5090s.
-- 53 [average US homes](https://www.eia.gov/tools/faqs/faq.php?id=97&t=3).
+- 113 maxed-out [RTX 5090s].
+- 53 [average US homes].
 - 295 Xbox Series X consoles under high load.
-- 43 space heaters running at 1,500 W each.
-- 10 electric cars driving around town.
+- 43 [space heaters] running at 1,500 W each.
+- 9 [electric cars] driving at the [average US commute speed] of ~27 mph.
 
 At that exact same moment.
 
-## Bad Actors
+### Energy Use of Everyday Activities
+
+!!! info "Everything in life is always relative, so here's a few everyday things."
+
+| Activity                            | Time      | Energy                                 |
+| ----------------------------------- | --------- | -------------------------------------- |
+| [Drive to work and back; ~27 mi]    | ~54 min   | [~7.6 kWh EV]; [~30 kWh] in [gasoline] |
+| [Air conditioning; central 3-ton]   | 1 h       | ~2.7 kWh                               |
+| [Load of laundry; electric dryer]   | [~72 min] | ~2.2 kWh                               |
+| [Shower; electric heater]           | 8 min     | [~2.2 kWh]                             |
+| [Load of dishwasher]                | [~2 h]    | ~1.1 kWh                               |
+| **[xQc's 50-agent swarm]**          | **1 min** | **~1.1 kWh**                           |
+| [Fridge]                            | 24 h      | ~1.0 kWh                               |
+| [Flat-screen TV]                    | 3 h       | ~0.36 kWh                              |
+| [Boil a kettle]                     | [~6 min]  | ~0.11 kWh                              |
+| [Microwave]                         | 3 min     | ~0.05 kWh                              |
+| [Charge a Galaxy S24 Ultra; 0–100%] | 1 h 27 m  | ~0.026 kWh                             |
+
+### My Own LLM Usage (Work + Personal)
+
+!!! info "For extra reference"
+
+My usage was ~15.5kWh between Dec 1-14, 2026.  
+This is roughly equal to any one of:
+
+| 2026                      | Time/Amount |
+| ------------------------- | ----------: |
+| Cyberpunk 2077            |        37 h |
+| EV work trips             |        ~2.0 |
+| Gasoline work trips       |       ~0.52 |
+| 15–20 minute showers      |        ~3-4 |
+| Flat-screen TV            |      ~129 h |
+| [Central AC]              |        ~6 h |
+| [Beef patties] (in [CO₂]) |        ~1.7 |
+| xQc's 50 agent swarm      |   ~14.3 min |
+
+btw, I don't drive. I work from home.  
+
+### Bad Actors
 
 o nyo- how could you do dis >:3
 baka
+
+<style>
+  [role="tooltip"] > .md-tooltip2__inner { white-space: pre-line; }
+</style>
 
 [Power meter at the wall]: ../../images/power-meter-at-wall.avif
 [BTD6 (Idle)]: ../../images/btd6-idle.webp
@@ -619,3 +661,30 @@ baka
 [Google]: https://arxiv.org/abs/2508.15734
 [industry average]: https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025
 [Unsloth - Qwen4]: https://unsloth.ai/docs/models/qwen4
+[RTX 5090s]: https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/ "“Total Graphics Power (W) 575”"
+[average US homes]: https://www.eia.gov/tools/faqs/faq.php?id=97&t=3 "“an average of about 899 kWh per month.”"
+[space heaters]: https://spes.vt.edu/content/dam/pubs_ext_vt_edu/2901/2901-9014/BSE-301.pdf#page=2 "“Heater (portable) = 750–1500”"
+[electric cars]: https://www.fueleconomy.gov/feg/pdfs/guides/FEG2024.pdf#page=49 "• “Model Y RWD”&#10;• “kWh/100 mi”&#10;• “28/26/30”"
+[average US commute speed]: https://www.fhwa.dot.gov/policyinformation/2022Summary_of_Travel_Trends_Report.pdf#page=58 "• “Privately owned vehicle”&#10;• “Average Commute Speed (Miles per Hour)”&#10;• “26.59”"
+[Drive to work and back; ~27 mi]: https://www.fhwa.dot.gov/policyinformation/2022Summary_of_Travel_Trends_Report.pdf#page=58 "• “Average Commute Trip Length (Miles)” “13.56”&#10;• “Average Commute Travel Time (Minutes)” “26.94”"
+[~7.6 kWh EV]: https://www.fueleconomy.gov/feg/pdfs/guides/FEG2024.pdf#page=49 "• “Model Y RWD”&#10;• “kWh/100 mi”&#10;• “28/26/30”"
+[~30 kWh]: https://www.fueleconomy.gov/feg/pdfs/guides/FEG2024.pdf#page=29 "• “MPG”&#10;• “RAV4 A-S8, 2.5L, 4cyl 30 27/35”"
+[gasoline]: https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing "“A gallon of gasoline has the energy equivalent of 33.7 kilowatt-hours of electricity.”"
+[Load of laundry; electric dryer]: https://www.energystar.gov/products/clothes_dryers/key_product_criteria "• “Combined Energy Factor (lbs/kWh)” “3.93”&#10;• “8.45 lbs for standard dryers”"
+[~72 min]: https://www.energystar.gov/productfinder/product/certified-clothes-dryers/details/2265533/export/pdf "“Estimated Energy Test Cycle Time (min): 72”"
+[Shower; electric heater]: https://www.epa.gov/watersense/data-and-information-used-watersense#Savings%20from%20Avoided%20Water%20Heating "• “Average % of Shower Water that is Hot” “67.3”&#10;• “0.16421 kWh/gallon”"
+[~2.2 kWh]: https://www.epa.gov/watersense/showerheads#Shower%20With%20Power "“standard showerheads use 2.5 gallons of water per minute”"
+[Load of dishwasher]: https://www.energystar.gov/products/dishwashers/key_product_criteria "• “≤ 240 kWh/year”&#10;• “215 cycles per year”"
+[~2 h]: https://products.geappliances.com/appliance/gea-support-search-content?contentId=18914 "“up to two hours or more under certain conditions.”"
+[xQc's 50-agent swarm]: #power-draw-of-vibecoding "“At 1,300 W per agent, 50 active agents would draw ~65 kW”"
+[Air conditioning; central 3-ton]: https://basc.pnnl.gov/resource-guides/air-conditioning "• “One ton equals 12,000 Btu/hour of cooling capacity.”&#10;• “36 = 3 Ton (36,000 Btu/hr)”&#10;• “SEER2 rating of 13.4 or higher”&#10;~2.7 kW = 36,000 ÷ 13.4"
+[Central AC]: https://basc.pnnl.gov/resource-guides/air-conditioning "• “One ton equals 12,000 Btu/hour of cooling capacity.”&#10;• “36 = 3 Ton (36,000 Btu/hr)”&#10;• “SEER2 rating of 13.4 or higher”&#10;~2.7 kW = 36,000 ÷ 13.4"
+[Fridge]: https://www.energy.gov/femp/purchasing-energy-efficient-residential-refrigerators "“Annual Energy Use (kWh)”&#10;“363.5”"
+
+[Flat-screen TV]: https://spes.vt.edu/content/dam/pubs_ext_vt_edu/2901/2901-9014/BSE-301.pdf#page=2 "“Flat screen = 120”"
+[Boil a kettle]: https://www.carbonfootprint.com/energyconsumption.html "“0.11 kWh per use (heating 1 Litre)”"
+[~6 min]: https://www.sust-it.net/kettles-energy-efficient/ "“Time to boil: 6 min 7 secs approx.”"
+[Microwave]: https://spes.vt.edu/content/dam/pubs_ext_vt_edu/2901/2901-9014/BSE-301.pdf#page=2 "“Microwave oven = 750–1100”"
+[Charge a Galaxy S24 Ultra; 0–100%]: https://www.dxomark.com/samsung-galaxy-s24-ultra-battery-test/#charging-fullCharge "“The recommended 45W charger needed 1 hour and 27 minutes to fully charge the battery.”&#10;~26 Wh from the wired charging curve."
+[CO₂]: https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references#:~:text=Electricity%20used%20(kilowatt-hours) "“3.94 × 10⁻⁴ metric tons CO₂/kWh”"
+[Beef patties]: https://css.umich.edu/sites/default/files/publication/CSS18-10.pdf#page=28 "• “quarter pound U.S. beef”&#10;• “GHGE kg CO2 eq.” “3.7”"
