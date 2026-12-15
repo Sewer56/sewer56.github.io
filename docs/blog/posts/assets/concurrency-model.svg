@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="380" viewBox="0 -30 750 380" font-family="sans-serif" font-size="19" fill="#ddd">
+  <title>Concurrent requests by model, approximately 1,950 at peak</title>
+  <rect y="-30" width="750" height="380" rx="10" fill="#222"/>
+  <path stroke="#494949" d="M80 60H730M80 120H730M80 180H730M80 240H730M80 300H730"/>
+  <g text-anchor="end" fill="#ccc">
+    <text x="66" y="67">2,000</text><text x="66" y="127">1,500</text>
+    <text x="66" y="187">1,000</text><text x="66" y="247">500</text>
+    <text x="66" y="307">0</text>
+  </g>
+  <g text-anchor="middle" fill="#ccc" font-size="17">
+    <path stroke="#888" d="M95 300v7M195 300v7M295 300v7M395 300v7M495 300v7M595 300v7M695 300v7"/>
+    <text x="95" y="332">03:40 PM</text><text x="195" y="332">09:26 PM</text>
+    <text x="295" y="332">07:02 AM</text><text x="395" y="332">11:50 PM</text>
+    <text x="495" y="332">08:00 PM</text><text x="595" y="332">04:00 PM</text>
+    <text x="695" y="332">02:00 PM</text>
+  </g>
+  <g transform="translate(80)" stroke-width="7">
+    <g fill="#ff938b">
+      <circle cx="-22" cy="-3" r="7"/><text x="-6" y="4">gpt-6-luna</text>
+      <path stroke="#ff938b" d="M5 268V300M15 273V300M25 293V300M35 297V300M45 294V300M55 290V300M65 294V300M75 277V300M85 281V300M95 266V300M105 267V300M115 279V300M125 299V300M135 297V300M165 282V300M175 293V300M185 275V300M195 283V300M205 296V300M215 285V300M225 260V300M235 288V300M245 243V300M255 246V300M265 255V300M275 292V300M285 215V300M295 194V300M305 250V300M315 289V300M355 264V300M365 265V300M375 250V300M385 215V300M395 236V300M405 261V300M415 271V300M425 283V300M435 285V300M445 236V300M455 284V300M465 283V300M475 197V300M485 155V300M495 150V300M505 142V300M515 186V300M525 221V300M535 179V300M545 200V300M555 213V300M565 236V300M575 232V300M585 247V300M595 238V300M605 240V300M615 217V300M625 195V300M635 223V300M645 240V300"/>
+    </g>
+    <g fill="#67d6d1">
+      <circle cx="-22" cy="28" r="7"/><text x="-6" y="35">gpt-6-astra</text>
+      <path stroke="#67d6d1" d="M115 260V279M125 264V299M135 268V297M145 294V300M155 281V300M165 270V282M185 265V275M225 258V260M245 196V243M255 237V246M265 248V255M285 207V215M295 161V194M305 227V250M365 259V265M375 249V250M385 212V215M395 225V236M405 258V261M485 134V155M495 123V150M505 120V142M515 165V186M525 210V221M535 175V179M625 169V195M635 161V223M645 223V240"/>
+    </g>
+    <g fill="#b8a3ff">
+      <circle cx="484" cy="28" r="7"/><text x="500" y="35">Undisclosed</text>
+      <path stroke="#b8a3ff" d="M15 238V273M245 146V162M255 214V226M305 67V227M365 151V155M375 175V180M445 119V236"/>
+    </g>
+    <g fill="#f7cc73">
+      <circle cx="278" cy="-3" r="7"/><text x="294" y="4">claude-opus-5</text>
+      <path stroke="#f7cc73" d="M225 250V258M235 267V288M245 162V196M255 226V237M275 290V292M295 148V161M375 236V249M485 111V134M495 108V123M505 84V120M515 116V165M525 179V210M535 171V175M555 208V213M645 206V223"/>
+    </g>
+    <g fill="#8dc1ff">
+      <circle cx="278" cy="28" r="7"/><text x="294" y="35">claude-sonnet-5</text>
+      <path stroke="#8dc1ff" d="M315 283V289M325 295V300M335 276V300M345 278V300M355 217V264M365 155V259M375 180V236M385 211V212M405 252V258M505 74V84"/>
+    </g>
+    <g fill="#ff91d8">
+      <circle cx="484" cy="-3" r="7"/><text x="500" y="4">claude-fable-5</text>
+      <path stroke="#ff91d8" d="M5 258V268M15 234V238M245 144V146M345 275V278"/>
+    </g>
+    <g fill="#bce278">
+      <circle cx="128" cy="-3" r="7"/><text x="144" y="4">gpt-6-sol</text>
+      <path stroke="#bce278" d="M385 178V211M395 188V225M405 239V252M645 201V206"/>
+    </g>
+    <g fill="#ffac65">
+      <circle cx="128" cy="28" r="7"/><text x="144" y="35">gpt-6-terra</text>
+      <path stroke="#ffac65" d="M635 159V161M645 183V201"/>
+    </g>
+  </g>
+</svg>

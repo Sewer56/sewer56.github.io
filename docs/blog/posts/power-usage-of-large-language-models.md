@@ -633,10 +633,62 @@ This is roughly equal to any one of:
 
 btw, I don't drive. I work from home.  
 
-### Bad Actors
+## The Other End of the Spectrum
 
-o nyo- how could you do dis >:3
-baka
+!!! info "Not everyone uses LLMs in what I'd consider a 'reasonable' manner."
+
+### Example A
+
+!!! info "For some people, this tech is just a means to an end."
+
+And that end is money.
+
+<figure markdown="block">
+
+=== "Concurrency by Model"
+    ![Concurrent requests by model, peaking at ~1,950][by-model]
+
+=== "Token Usage"
+    ![~1.55 billion tokens at peak, ~1 billion cached][token-usage]
+
+  <figcaption>Recreated from screenshot shared on Discord. (Privacy Reasons)<br/>
+  ~570 concurrent requests on average, ~1,950 at peak.</figcaption>
+</figure>
+
+That's *one person*.
+
+What for? Generating reports for investors.  
+More tokens in, more profit out; they say.
+
+Nothing more to be said.
+
+### Example B
+
+!!! info "Some folks out there run what they call '[Software Factories]'."
+
+Basically, automating the process of writing software itself.
+
+Take [Rune] from [Anomaly] (OpenCode) for an open-source example.  
+
+They'd rather you [open an issue than submit a pull request].  
+They say their agents usually make short work of it.
+
+<figure markdown="span">
+  [![Rune issue #3067]][this issue]
+  <figcaption>Issue #3067 · 10:44 UTC · Agent Submitted Issue</figcaption>
+</figure>
+
+<figure markdown="span">
+  [![Rune PR #3072]][PR]
+  <figcaption>PR #3072 · ~25 min later · Auto Fixed & Merged by Agent</figcaption>
+</figure>
+
+[A recent viral tweet] on the topic mentioned using **22 Claude Ultra accounts**.
+
+I'd struggle to use up 1/50th of that...  
+Oh golly...
+
+!!! note "[It'd take ~52 of me to match the average Anomaly employee.][52x]"
 
 <style>
   [role="tooltip"] > .md-tooltip2__inner { white-space: pre-line; }
@@ -660,6 +712,7 @@ baka
 [Vultr]: https://docs.vultr.com/inference-cookbook/cuda/getting-started/hardware-overview
 [Google]: https://arxiv.org/abs/2508.15734
 [industry average]: https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025
+[Anomaly]: https://anoma.ly/
 [Unsloth - Qwen4]: https://unsloth.ai/docs/models/qwen4
 [RTX 5090s]: https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/ "“Total Graphics Power (W) 575”"
 [average US homes]: https://www.eia.gov/tools/faqs/faq.php?id=97&t=3 "“an average of about 899 kWh per month.”"
@@ -680,7 +733,6 @@ baka
 [Air conditioning; central 3-ton]: https://basc.pnnl.gov/resource-guides/air-conditioning "• “One ton equals 12,000 Btu/hour of cooling capacity.”&#10;• “36 = 3 Ton (36,000 Btu/hr)”&#10;• “SEER2 rating of 13.4 or higher”&#10;~2.7 kW = 36,000 ÷ 13.4"
 [Central AC]: https://basc.pnnl.gov/resource-guides/air-conditioning "• “One ton equals 12,000 Btu/hour of cooling capacity.”&#10;• “36 = 3 Ton (36,000 Btu/hr)”&#10;• “SEER2 rating of 13.4 or higher”&#10;~2.7 kW = 36,000 ÷ 13.4"
 [Fridge]: https://www.energy.gov/femp/purchasing-energy-efficient-residential-refrigerators "“Annual Energy Use (kWh)”&#10;“363.5”"
-
 [Flat-screen TV]: https://spes.vt.edu/content/dam/pubs_ext_vt_edu/2901/2901-9014/BSE-301.pdf#page=2 "“Flat screen = 120”"
 [Boil a kettle]: https://www.carbonfootprint.com/energyconsumption.html "“0.11 kWh per use (heating 1 Litre)”"
 [~6 min]: https://www.sust-it.net/kettles-energy-efficient/ "“Time to boil: 6 min 7 secs approx.”"
@@ -688,3 +740,14 @@ baka
 [Charge a Galaxy S24 Ultra; 0–100%]: https://www.dxomark.com/samsung-galaxy-s24-ultra-battery-test/#charging-fullCharge "“The recommended 45W charger needed 1 hour and 27 minutes to fully charge the battery.”&#10;~26 Wh from the wired charging curve."
 [CO₂]: https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references#:~:text=Electricity%20used%20(kilowatt-hours) "“3.94 × 10⁻⁴ metric tons CO₂/kWh”"
 [Beef patties]: https://css.umich.edu/sites/default/files/publication/CSS18-10.pdf#page=28 "• “quarter pound U.S. beef”&#10;• “GHGE kg CO2 eq.” “3.7”"
+[by-model]: ./assets/concurrency-model.svg
+[token-usage]: ./assets/token-usage.svg
+[Software Factories]: https://x.com/zachlloydtweets/article/2077056692987027758?lang=en
+[Rune]: https://github.com/anomalyco/rune#contributing
+[open an issue than submit a pull request]: https://github.com/anomalyco/rune/blob/f7b14de30fed23e6ff6e2e5c94d71c1af9a7c65e/README.md#contributing
+[this issue]: https://github.com/anomalyco/rune/issues/3067
+[PR]: https://github.com/anomalyco/rune/pull/3072
+[Rune issue #3067]: ./assets/rune-issue.avif
+[Rune PR #3072]: ./assets/rune-pr.avif
+[A recent viral tweet]: https://x.com/Steve_Yegge/status/2127977854944288923
+[52x]: https://x.com/TheSewer56/status/2132566715179385294?s=20
