@@ -599,19 +599,20 @@ At that exact same moment.
 
 !!! info "Everything in life is always relative, so here's a few everyday things."
 
-| Activity                            | Time      | Energy                                 |
-| ----------------------------------- | --------- | -------------------------------------- |
-| [Drive to work and back; ~27 mi]    | ~54 min   | [~7.6 kWh EV]; [~30 kWh] in [gasoline] |
-| [Air conditioning; central 3-ton]   | 1 h       | ~2.7 kWh                               |
-| [Load of laundry; electric dryer]   | [~72 min] | ~2.2 kWh                               |
-| [Shower; electric heater]           | 8 min     | [~2.2 kWh]                             |
-| [Load of dishwasher]                | [~2 h]    | ~1.1 kWh                               |
-| **[xQc's 50-agent swarm]**          | **1 min** | **~1.1 kWh**                           |
-| [Fridge]                            | 24 h      | ~1.0 kWh                               |
-| [Flat-screen TV]                    | 3 h       | ~0.36 kWh                              |
-| [Boil a kettle]                     | [~6 min]  | ~0.11 kWh                              |
-| [Microwave]                         | 3 min     | ~0.05 kWh                              |
-| [Charge a Galaxy S24 Ultra; 0–100%] | 1 h 27 m  | ~0.026 kWh                             |
+| Activity                               | Time      | Energy                                 |
+| -------------------------------------- | --------- | -------------------------------------- |
+| [Holiday flights: Gatwick <-> Menorca] | [~5 h]    | [~740 kWh in jet fuel] per passenger   |
+| [Drive to work and back; ~27 mi]       | ~54 min   | [~7.6 kWh EV]; [~30 kWh] in [gasoline] |
+| [Air conditioning; central 3-ton]      | 1 h       | ~2.7 kWh                               |
+| [Load of laundry; electric dryer]      | [~72 min] | ~2.2 kWh                               |
+| [Shower; electric heater]              | 8 min     | [~2.2 kWh]                             |
+| [Load of dishwasher]                   | [~2 h]    | ~1.1 kWh                               |
+| **[xQc's 50-agent swarm]**             | **1 min** | **~1.1 kWh**                           |
+| [Fridge]                               | 24 h      | ~1.0 kWh                               |
+| [Flat-screen TV]                       | 3 h       | ~0.36 kWh                              |
+| [Boil a kettle]                        | [~6 min]  | ~0.11 kWh                              |
+| [Microwave]                            | 3 min     | ~0.05 kWh                              |
+| [Charge a Galaxy S24 Ultra; 0–100%]    | 1 h 27 m  | ~0.026 kWh                             |
 
 ### My Own LLM Usage (Work + Personal)
 
@@ -632,6 +633,7 @@ This is roughly equal to any one of:
 | xQc's 50 agent swarm      |   ~14.3 min |
 
 btw, I don't drive. I work from home.  
+I don't fly for holidays.  
 
 ## The Other End of the Spectrum
 
@@ -719,6 +721,9 @@ Oh golly...
 [space heaters]: https://spes.vt.edu/content/dam/pubs_ext_vt_edu/2901/2901-9014/BSE-301.pdf#page=2 "“Heater (portable) = 750–1500”"
 [electric cars]: https://www.fueleconomy.gov/feg/pdfs/guides/FEG2024.pdf#page=49 "• “Model Y RWD”&#10;• “kWh/100 mi”&#10;• “28/26/30”"
 [average US commute speed]: https://www.fhwa.dot.gov/policyinformation/2022Summary_of_Travel_Trends_Report.pdf#page=58 "• “Privately owned vehicle”&#10;• “Average Commute Speed (Miles per Hour)”&#10;• “26.59”"
+[Holiday flights: Gatwick <-> Menorca]: https://www.airportdistancecalculator.com/flight-lgw-to-mah.html "London Gatwick to Menorca: 1,301 km each way."
+[~5 h]: https://www.momondo.co.uk/flights/gatwick-airport-lgw/mao-menorca "Direct flights take about 2 h 20 min to 2 h 30 min each way."
+[~740 kWh in jet fuel]: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026 "If you fly economy, your share of the jet fuel works out to about 370 kWh each way, based on the UK short-haul average."
 [Drive to work and back; ~27 mi]: https://www.fhwa.dot.gov/policyinformation/2022Summary_of_Travel_Trends_Report.pdf#page=58 "• “Average Commute Trip Length (Miles)” “13.56”&#10;• “Average Commute Travel Time (Minutes)” “26.94”"
 [~7.6 kWh EV]: https://www.fueleconomy.gov/feg/pdfs/guides/FEG2024.pdf#page=49 "• “Model Y RWD”&#10;• “kWh/100 mi”&#10;• “28/26/30”"
 [~30 kWh]: https://www.fueleconomy.gov/feg/pdfs/guides/FEG2024.pdf#page=29 "• “MPG”&#10;• “RAV4 A-S8, 2.5L, 4cyl 30 27/35”"
