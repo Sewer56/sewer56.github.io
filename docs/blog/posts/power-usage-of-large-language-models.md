@@ -1,7 +1,7 @@
 ---
 title: Power Usage of Large Language Models in LLM Assisted Coding
 # Started 2026-12-04
-date: 2026-12-06
+date: 2026-12-17
 comments: true
 draft: true
 categories:
@@ -9,23 +9,33 @@ categories:
   - LLM
 ---
 
-!!! info "WIP, I'm travelling."
+The energy consumption of Large Language Models is a topic that's
+generally not very well understood among the general public.
 
-    This is incomplete, if you're reading this from my little side branch, you're a sneaky cat~ 🐱
+We often hear that AI uses a lot of electricity.  
+But how much is *a lot*?  
+How does it compare with other activities?  
 
-Note that this blog post is mostly meant to be informative, rather than political.
+I'd like to put some numbers to those questions, and more importantly,
+into perspective; in a (mostly) apolitical manner.
 
-First, a little background is needed here.
+My hope is that with a better understanding of the subject, people
+will be able to make more informed, responsible decisions about
+what's right for them.
 
-## Summary
+This is a distillation of my knowledge of the topic, as well as the result of 
+some extra research.
 
-!!! info "This Blog Post is Kinda Interesting..."
+!!! note "This took many days to compile."
 
-    But raw numbers and yapping can be a little overwhelming for many.
+    Probably 30-45h of time spent.<br/>
+    I hope it proves useful.
 
-    So if you want a bit of a 'shorter' version; here goes.
+There's going to be some fun here; from measuring power draw at the wall, to
+pulling GPU numbers from inference providers. Stay tuned.
 
-Nyaa~!!
+But first, it's important to understand some background- what's actually going on?  
+I'll try to keep it relatively simple.
 
 ## Prefill and Decode
 
@@ -38,7 +48,6 @@ Nyaa~!!
   ![LLM power usage claims](./assets/llm-power-usage-claims.avif)
   <figcaption>Green 🟢 prefill.<br>Red 🔴 decode.</figcaption>
 </figure>
-
 
 They run at different speeds, putting different load on hardware, so we'll
 measure them separately.
@@ -385,12 +394,13 @@ Energy use is reported as part of API response:
 | [Qwen4 35B]           | 16K     | 0.047 Wh       | 0.26 Wh      | 0.25-0.27 Wh | 93%       |
 | [Qwen4 35B]           | 128K    | 0.40 Wh        | 0.43 Wh      | 0.37-0.46 Wh | 97%       |
 
-That Qwen4 is the very same one we tested! But, full sized, no quants!
+That Qwen4 is the very same one we tested! But, full sized, no quants!<br/>
+(Ours is a little cut down)
 
 !!! warning "Qwen4 35B is in opt-in `beta` on NeuralWatt"
 
-    I have a *reeeeeal* hunch it's not running optimised yet.<br/>  
-    Local shouldn't be faster on weaker hardware; *especially when cloud GPU is not shared*.
+    I have a *reeeeeal* hunch it's not running fully optimised yet.<br/>  
+    Local shouldn't be faster on much weaker hardware; *especially when cloud GPU is not shared*.
 
 ## Cloud vs Local
 
@@ -567,7 +577,7 @@ When I do LLM assisted, my % time active is 8-25% typically; depending on projec
 
     While you sit back, and direct everything.
 
-This unfortunately is harmful.
+This can be quite power consuming.
 
 When a typical person buys a Claude subscription; and uses the default of
 `Opus 5.5`; they're effectively using ~800-1300W of power on average*.<br/>
@@ -633,7 +643,7 @@ This is roughly equal to any one of:
 | xQc's 50 agent swarm      |   ~14.3 min |
 
 btw, I don't drive. I work from home.  
-I don't fly for holidays.  
+Or do holidays.
 
 ## The Other End of the Spectrum
 
@@ -692,6 +702,16 @@ Oh golly...
 
 !!! note "[It'd take ~52 of me to match the average Anomaly employee.][52x]"
 
+## Summary
+
+- Most energy is in generating output, not reading input.
+- Local inference is ***heavily*** dependent on good software optimisation.
+    - You *really* want something hardware-specialised, like [Basalt] or [Strata].
+    - Performance is mostly limited by memory (VRAM) bandwidth; not compute.
+    - Without optimised inference engine, results are often *worse* than cloud inference in terms of global power draw.
+- Typical LLM *assisted* programming uses less electricity than gaming.
+- While vibecoding, *especially* with agent swarms is quite power-hungry.
+
 <style>
   [role="tooltip"] > .md-tooltip2__inner { white-space: pre-line; }
 </style>
@@ -701,6 +721,8 @@ Oh golly...
 [Qwen4-35B-A3B]: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
 [Ornith 1.5 9B]: https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF
 [Basalt]: https://github.com/jesdga95/basalt
+[Strata]: https://github.com/niko1221/strata
+[llama.cpp]: https://github.com/ggml-org/llama.cpp
 [jesdga/Qwen4-35B-A3B-Basalt]: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt
 [NeuralWatt]: https://neuralwatt.com/
 [Energy Methodology]: https://docs.neuralwatt.com/energy-methodology
