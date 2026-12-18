@@ -36,6 +36,8 @@ pulling GPU numbers from inference providers. Stay tuned.
 But first, it's important to understand some background- what's actually going on?  
 I'll try to keep it relatively simple.
 
+<!-- more -->
+
 ## Prefill and Decode
 
 !!! tip "An LLM request runs in two phases."
