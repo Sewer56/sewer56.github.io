@@ -1,9 +1,8 @@
 ---
 title: Power Usage of Large Language Models in LLM Assisted Coding
 # Started 2026-12-04
-date: 2026-12-17
+date: 2026-12-18
 comments: true
-draft: true
 categories:
   - AI
   - LLM
