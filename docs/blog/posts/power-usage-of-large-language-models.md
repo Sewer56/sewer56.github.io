@@ -702,6 +702,64 @@ Oh golly...
 
 !!! note "[It'd take ~52 of me to match the average Anomaly employee.][52x]"
 
+## On the Environmental Impact of Excessive Usage
+
+!!! note "While this is mainly an apolitical post, it is quite hard to ignore."
+
+    So I'll keep it brief.
+
+As you can imagine, there is unprecedented demand for this tech.
+Unfortunately, this demand leads to increased global energy consumption.
+
+That demand leads to the rapid buildout of datacenters. Often near less developed
+areas where land is cheap. Today, local residents of lower-income communities are
+often met with much increased cost of energy to meet the new demand as basically
+all of it is drawn from the local grids.
+
+!!! note "[Although- some efforts are being made] to address this. I don't believe for them to be sufficient."
+
+[Sometimes trees have to be cut], which impacts the local wildlife. Likewise,
+when the electricity demand is greater; CO2 emissions rise as not all demand
+is met with clean energy.
+
+So who's using all those tokens?
+
+Over 4 weeks on [Cursor]:
+
+- Top 1% of users: **22.8%** of all tokens.
+- Top 10%: **63.6%**.
+- Bottom 50%: **2.3%**.
+
+Businesses are much the same, [OpenAI] found that the top 10% of firms generated
+**8.1x** as many *output* tokens per active user as a typical firm. Various
+different sources all point to the same asymmetry.
+
+This very much draws analogues to the *concentration of wealth* in society and
+the general discourse around it in social spaces. Very little pressure is put
+on those at the top; while everyday, folks on social media are ripping on
+those that only use <3% of the share.
+
+!!! note "You may have noticed that I haven't mentioned *water* anywhere."
+
+    In my research, I found the impact of water usage to be negligible.  
+
+    Conventionally, the main concern is that:  
+
+    - Datacenters could discharge their waste heat into local water sources.
+    - The heat would raise the temperature of the water. 
+    - Harming the aquatic ecosystems around it. (Oxygen levels)
+
+    In practice, evidence points towards this *not* being the case.
+    
+    Datacenters that use water only typically discharge a small amount of it-
+    to wastewater utilities, not back to wildlife. This is due to longstanding
+    regulations aiming to prevent chemical contamination.
+    (Think of the old manufacturing plants)
+
+    What *is* true is that DCs which rely on evaporation for cooling can consume
+    a considerable amount of freshwater. This can be a problem by making water
+    scarcity in drought-prone regions worse.
+
 ## Summary
 
 - Most energy is in generating output, not reading input.
@@ -778,3 +836,7 @@ Oh golly...
 [Rune PR #3072]: ./assets/rune-pr.avif
 [A recent viral tweet]: https://x.com/Steve_Yegge/status/2127977854944288923
 [52x]: https://x.com/TheSewer56/status/2132566715179385294?s=20
+[Cursor]: https://cursor.com/insights/the-asymmetry-of-token-consumption "The asymmetry of token consumption, 1 September 2026. See the first chart."
+[OpenAI]: https://openai.com/index/enterprise-ai-in-2027/ "ChatGPT Enterprise customers (per footnote 1); Teams/Business not mentioned."
+[Sometimes trees have to be cut]: https://www.theguardian.com/environment/ng-interactive/2026/oct/22/finland-google-felling-trees-datacentre "Google illegally cutting a ~(1800m x 1800m) area of forest. Which it wouldn't replant all of."
+[Although- some efforts are being made]: https://www.iea.org/reports/key-questions-on-energy-and-ai ""we project that onsite projects could cover 6-13% of total growth in data centre capacity to 2030""
