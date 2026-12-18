@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="380" viewBox="0 -30 750 380" font-family="sans-serif" font-size="19" fill="#ddd">
+  <title>Token usage over time, peaking at roughly 1.55 billion tokens, about a billion cached</title>
+  <rect y="-30" width="750" height="380" rx="10" fill="#222"/>
+  <path stroke="#494949" d="M80 60H730M80 120H730M80 180H730M80 240H730M80 300H730"/>
+  <g text-anchor="end" fill="#ccc">
+    <text x="66" y="67">1.6B</text><text x="66" y="127">1.2B</text>
+    <text x="66" y="187">800M</text><text x="66" y="247">400M</text>
+    <text x="66" y="307">0</text>
+  </g>
+  <g text-anchor="middle" fill="#ccc" font-size="17">
+    <path stroke="#888" d="M173 300v7M359 300v7M544 300v7M730 300v7"/>
+    <text x="173" y="332">08:00 PM</text><text x="359" y="332">08:00 PM</text>
+    <text x="544" y="332">08:00 PM</text><text x="730" y="332" text-anchor="end">08:00 PM</text>
+  </g>
+  <g stroke-width="3">
+    <g fill="#ff938b">
+      <circle cx="88" cy="13" r="7"/><text x="104" y="20">Total</text>
+      <path stroke="#ff938b" fill="none" d="M80 293Q144 300 173 300T266 281C308 268 330 250 359 250L451 249C483 249 513 144 544 115S607 67 637 67Q675 67 730 129"/>
+    </g>
+    <g fill="#67d6d1">
+      <circle cx="256" cy="13" r="7"/><text x="272" y="20">Cached</text>
+      <path stroke="#67d6d1" fill="none" d="M80 297Q150 300 173 300T266 285C303 275 330 259 359 259S422 274 451 274C484 274 508 211 544 189S606 144 637 144Q668 144 730 178"/>
+    </g>
+    <g fill="#b8a3ff">
+      <circle cx="424" cy="13" r="7"/><text x="440" y="20">Input</text>
+      <path stroke="#b8a3ff" fill="none" d="M80 298L173 300Q265 298 359 292Q422 287 451 275C491 256 512 226 544 226S610 224 637 224Q674 224 730 252"/>
+    </g>
+    <g fill="#f7cc73">
+      <circle cx="592" cy="13" r="7"/><text x="608" y="20">Output</text>
+      <path stroke="#f7cc73" stroke-dasharray="7 5" d="M80 300H451L544 299H730"/>
+    </g>
+  </g>
+</svg>
